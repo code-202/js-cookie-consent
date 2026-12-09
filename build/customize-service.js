@@ -36,11 +36,25 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const jsx_runtime_1 = require("react/jsx-runtime");
 const React = __importStar(require("react"));
 const mobx_react_1 = require("mobx-react");
-const reactstrap_1 = require("reactstrap");
 class CustomizeService extends React.Component {
     render() {
-        const { store, service, className, name, accept, decline, noNeedConsent } = this.props;
-        return (0, jsx_runtime_1.jsx)(jsx_runtime_1.Fragment, { children: (0, jsx_runtime_1.jsxs)("div", { className: className !== undefined ? className(service) : 'd-flex justify-content-between', children: [name !== undefined ? name(service) : (0, jsx_runtime_1.jsxs)("span", { children: [service.id, " (", service.cookies?.join(', '), ")"] }), (0, jsx_runtime_1.jsx)("div", { children: service.needConsent ? ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)(reactstrap_1.Button, { color: accept?.color !== undefined ? accept.color(service) : 'primary', size: accept?.size?.(service), outline: accept?.outline !== undefined ? accept.outline(service) : service.consent != 'yes', className: accept?.className !== undefined ? accept.className(service) : '', onClick: () => store.accept(service.id), children: accept?.content !== undefined ? accept.content(service) : 'Accept' }), (0, jsx_runtime_1.jsx)(reactstrap_1.Button, { color: decline?.color !== undefined ? decline.color(service) : 'primary', size: decline?.size?.(service), outline: decline?.outline !== undefined ? decline.outline(service) : service.consent != 'no', className: decline?.className !== undefined ? decline.className(service) : 'ms-2', onClick: () => store.decline(service.id), children: decline?.content !== undefined ? decline.content(service) : 'Decline' })] })) : (noNeedConsent !== undefined ? noNeedConsent(service) : 'Required') })] }) });
+        const { service } = this.props;
+        return (0, jsx_runtime_1.jsx)(jsx_runtime_1.Fragment, { children: (0, jsx_runtime_1.jsxs)("div", { className: this.getMainClassName(service), children: [this.renderName(service), (0, jsx_runtime_1.jsx)("div", { children: service.needConsent ? ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [this.renderBtnAccept(service), this.renderBtnDecline(service)] })) : (this.renderNoNeedConsent(service)) })] }) });
+    }
+    getMainClassName(service) {
+        return '';
+    }
+    renderName(service) {
+        return (0, jsx_runtime_1.jsxs)("span", { children: [service.id, " (", service.cookies?.join(', '), ")"] });
+    }
+    renderBtnAccept(service) {
+        return (0, jsx_runtime_1.jsx)("button", { onClick: () => this.props.store.accept(service.id), children: "Accept" });
+    }
+    renderBtnDecline(service) {
+        return (0, jsx_runtime_1.jsx)("button", { onClick: () => this.props.store.decline(service.id), children: "Decline" });
+    }
+    renderNoNeedConsent(service) {
+        return 'Required';
     }
 }
 exports.default = (0, mobx_react_1.observer)(CustomizeService);

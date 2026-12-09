@@ -23,16 +23,16 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">97.63% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>125/125</span>
+                <span class='fraction'>124/127</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">83.87% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>41/41</span>
+                <span class='fraction'>52/62</span>
             </div>
         
             
@@ -44,9 +44,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">97.61% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>124/124</span>
+                <span class='fraction'>123/126</span>
             </div>
         
             
@@ -57,7 +57,7 @@
         <template id="filterTemplate">
             <div class="quiet">
                 Filter:
-                <input oninput="onInput()" type="search" id="fileSearch">
+                <input type="search" id="fileSearch">
             </div>
         </template>
     </div>
@@ -427,7 +427,9 @@
 <a name='L362'></a><a href='#L362'>362</a>
 <a name='L363'></a><a href='#L363'>363</a>
 <a name='L364'></a><a href='#L364'>364</a>
-<a name='L365'></a><a href='#L365'>365</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">3x</span>
+<a name='L365'></a><a href='#L365'>365</a>
+<a name='L366'></a><a href='#L366'>366</a>
+<a name='L367'></a><a href='#L367'>367</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
@@ -526,8 +528,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -551,11 +552,14 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -793,7 +797,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { makeObservable, action, observable, computed } from 'mobx'
 import Cookies, { CookieSetOptions } from 'universal-cookie'
-import { merge } from 'lodash'
+import merge from 'lodash.merge'
 import { ServiceInformations, ServiceOptions, Service, ConsentResponse } from './service'
 import { Denormalizable, Normalizable } from '@code-202/serializer'
 &nbsp;
@@ -881,7 +885,7 @@ export class Store implements Normalizable&lt;StoreNormalized&gt;, Denormalizabl
         this._cookies = new Cookies(cookies)
     }
 &nbsp;
-    public initialize (): void {
+    public initialize(): void {
         this.loadTokenFromCookie()
 &nbsp;
         this.dialogIsOpened = !this.isClosable
@@ -889,8 +893,7 @@ export class Store implements Normalizable&lt;StoreNormalized&gt;, Denormalizabl
         this.newServiceSinceLastConsent = this.noCookie === false &amp;&amp; this.nbNeedConcentServices &gt; 0
     }
 &nbsp;
-    public get isClosable(): boolean
-    {
+    public get isClosable(): boolean {
         return this.noCookie !== true &amp;&amp; this.nbNeedConcentServices == 0
     }
 &nbsp;
@@ -914,16 +917,19 @@ export class Store implements Normalizable&lt;StoreNormalized&gt;, Denormalizabl
         return true
     }
 &nbsp;
-    public toggleDialog (): void {
+    public toggleDialog(): void {
+        <span class="missing-if-branch" title="else path not taken" >E</span>if (this.noCookie === true) {
+            return
+        }
 &nbsp;
-        this.dialogIsOpened = !this.dialogIsOpened
+<span class="cstat-no" title="statement not covered" >        this.dialogIsOpened = !this.dialogIsOpened</span>
 &nbsp;
-        if (!this.dialogIsOpened &amp;&amp; !this.isClosable) {
-            this.dialogIsOpened = true
+<span class="cstat-no" title="statement not covered" >        if (!this.dialogIsOpened &amp;&amp; !this.isClosable) {</span>
+<span class="cstat-no" title="statement not covered" >            this.dialogIsOpened = true</span>
         }
     }
 &nbsp;
-    public toggleCustomize (): void {
+    public toggleCustomize(): void {
         this.globalConsent = 'unknown'
         this.customizing = !this.customizing
     }
@@ -937,24 +943,24 @@ export class Store implements Normalizable&lt;StoreNormalized&gt;, Denormalizabl
         }
     }
 &nbsp;
-    public get types (): TypeOptions[] {
+    public get types(): TypeOptions[] {
         const types: Record&lt;string, TypeOptions&gt; = {}
 &nbsp;
         for (const service of this.services) {
-            const key = service.type+''
+            const key = service.type + ''
             if (types[key] === undefined) {
                 types[key] = {
                     id: key,
                     needConsent: service.needConsent,
                     choice: service.consent,
                     expanded: this.typesExpanded.indexOf(key) &gt;= 0,
-                    services: [ service ]
+                    services: [service]
                 }
             } else {
                 if (types[key].choice != service.consent) {
                     types[key].choice = 'unknown'
                 }
-                if (service.needConsent) {
+                <span class="missing-if-branch" title="else path not taken" >E</span>if (service.needConsent) {
                     types[key].needConsent = true
                 }
                 types[key].services.push(service)
@@ -964,7 +970,7 @@ export class Store implements Normalizable&lt;StoreNormalized&gt;, Denormalizabl
         return Object.values(types)
     }
 &nbsp;
-    public addService (options: ServiceOptions): boolean {
+    public addService(options: ServiceOptions): boolean {
         const already = this.findService(options.id)
 &nbsp;
         if (already) {
@@ -991,7 +997,7 @@ export class Store implements Normalizable&lt;StoreNormalized&gt;, Denormalizabl
     public accept(id: string): void {
         const service = this.findService(id)
 &nbsp;
-        if (service) {
+        <span class="missing-if-branch" title="else path not taken" >E</span>if (service) {
             service.accept()
 &nbsp;
             this.saveConsentsInCookie()
@@ -1054,7 +1060,7 @@ export class Store implements Normalizable&lt;StoreNormalized&gt;, Denormalizabl
         this.dialogIsOpened = false
     }
 &nbsp;
-    public get consents (): string[] {
+    public get consents(): string[] {
         const consents: string[] = []
 &nbsp;
         for (const service of this.services) {
@@ -1066,7 +1072,7 @@ export class Store implements Normalizable&lt;StoreNormalized&gt;, Denormalizabl
         return consents
     }
 &nbsp;
-    public get unconsents (): string[] {
+    public get unconsents(): string[] {
         const unconsents: string[] = []
 &nbsp;
         for (const service of this.services) {
@@ -1078,7 +1084,7 @@ export class Store implements Normalizable&lt;StoreNormalized&gt;, Denormalizabl
         return unconsents
     }
 &nbsp;
-    protected loadTokenFromCookie (): void {
+    protected loadTokenFromCookie(): void {
         const cookie = this._cookies.get(this._options.cookie.name)
 &nbsp;
         if (cookie === undefined) {
@@ -1092,25 +1098,25 @@ export class Store implements Normalizable&lt;StoreNormalized&gt;, Denormalizabl
 &nbsp;
         for (const id of c.split('|')) {
             const service = this.findService(id)
-            if (service) {
+            <span class="missing-if-branch" title="else path not taken" >E</span>if (service) {
                 service.accept()
             }
         }
-        if (u) {
+        <span class="missing-if-branch" title="else path not taken" >E</span>if (u) {
             for (const id of u.split('|')) {
                 const service = this.findService(id)
-                if (service) {
+                <span class="missing-if-branch" title="else path not taken" >E</span>if (service) {
                     service.decline()
                 }
             }
         }
     }
 &nbsp;
-    public get nbNeedConcentServices (): number {
+    public get nbNeedConcentServices(): number {
         return (this.services.filter((s: Service) =&gt; s.needConsent &amp;&amp; s.consent == 'unknown')).length
     }
 &nbsp;
-    protected findService (id: string): Service | undefined {
+    protected findService(id: string): Service | undefined {
         for (const service of this.services) {
             if (service.id === id) {
                 return service
@@ -1118,7 +1124,7 @@ export class Store implements Normalizable&lt;StoreNormalized&gt;, Denormalizabl
         }
     }
 &nbsp;
-    protected saveConsentsInCookie (): void {
+    protected saveConsentsInCookie(): void {
         const options: CookieSetOptions = {
             path: this._options.cookie.path,
             domain: this._options.cookie.domain,
@@ -1126,7 +1132,7 @@ export class Store implements Normalizable&lt;StoreNormalized&gt;, Denormalizabl
             secure: this._options.cookie.secure,
         }
 &nbsp;
-        this._cookies.set(this._options.cookie.name, this.consents.join('|')+'!'+this.unconsents.join('|'), options)
+        this._cookies.set(this._options.cookie.name, this.consents.join('|') + '!' + this.unconsents.join('|'), options)
 &nbsp;
         action(() =&gt; {
             this.noCookie = false
@@ -1134,7 +1140,7 @@ export class Store implements Normalizable&lt;StoreNormalized&gt;, Denormalizabl
         })()
     }
 &nbsp;
-    normalize (): StoreNormalized {
+    normalize(): StoreNormalized {
         const data = {
             noCookie: this.noCookie,
             dialogIsOpened: this.dialogIsOpened,
@@ -1143,7 +1149,7 @@ export class Store implements Normalizable&lt;StoreNormalized&gt;, Denormalizabl
         return data
     }
 &nbsp;
-    denormalize (data: StoreNormalized) {
+    denormalize(data: StoreNormalized) {
         action(() =&gt; {
             this.noCookie = data.noCookie
             this.dialogIsOpened = data.dialogIsOpened
@@ -1162,7 +1168,7 @@ export interface StoreNormalized {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2023-05-09T21:21:44.041Z
+                at 2026-12-09T19:46:51.988Z
             </div>
         <script src="prettify.js"></script>
         <script>

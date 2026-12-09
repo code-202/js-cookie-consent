@@ -1,8 +1,6 @@
 import * as React from 'react';
 import { Store } from './store';
-import { Props as CustomizeTypeProps } from './customize-type';
 export interface Props {
-    type?: Omit<CustomizeTypeProps, 'type' | 'store'>;
 }
 export interface State {
 }

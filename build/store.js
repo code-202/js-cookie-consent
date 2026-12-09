@@ -78,6 +78,9 @@ class Store {
         return true;
     }
     toggleDialog() {
+        if (this.noCookie === true) {
+            return;
+        }
         this.dialogIsOpened = !this.dialogIsOpened;
         if (!this.dialogIsOpened && !this.isClosable) {
             this.dialogIsOpened = true;

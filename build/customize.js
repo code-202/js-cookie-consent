@@ -37,7 +37,6 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const jsx_runtime_1 = require("react/jsx-runtime");
-const react_1 = require("react");
 const React = __importStar(require("react"));
 const mobx_react_1 = require("mobx-react");
 const kernel_1 = require("@code-202/kernel");
@@ -50,7 +49,7 @@ class Customize extends React.Component {
     }
     render() {
         const types = this.store.types;
-        return (0, jsx_runtime_1.jsx)(jsx_runtime_1.Fragment, { children: types.map((type) => ((0, react_1.createElement)(customize_type_1.default, { ...this.props.type, key: type.id, type: type, store: this.store }))) });
+        return (0, jsx_runtime_1.jsx)(jsx_runtime_1.Fragment, { children: types.map((type) => ((0, jsx_runtime_1.jsx)(customize_type_1.default, { type: type, store: this.store }, type.id))) });
     }
 }
 exports.default = (0, mobx_react_1.observer)(Customize);
