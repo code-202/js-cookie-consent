@@ -121,6 +121,9 @@ export class Store implements Normalizable<StoreNormalized>, Denormalizable<Stor
     }
 
     public toggleDialog(): void {
+        if (this.noCookie === true) {
+            return
+        }
 
         this.dialogIsOpened = !this.dialogIsOpened
 
