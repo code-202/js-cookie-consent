@@ -1,11 +1,11 @@
-import { Store, StoreOptions, PartialStoreOptions, TypeOptions } from './store'
-import { ServiceDefinition, ServiceInformations, ServiceOptions, Service, ConsentResponse } from './service'
-import Dialog, { Props as DialogProps } from './dialog'
-import { Launcher, Props as LaucherProps } from './launcher'
-import Customize, { Props as CustomizeProps } from './customize'
-import CustomizeType, { Props as CustomizeTypeProps } from './customize-type'
-import CustomizeService, { Props as CustomizeServiceProps } from './customize-service'
-import { CookiesManager, CookiesManagerWrapper, AccessDeniedError, CookieError, DisabledError } from './cookies-manager'
+import { Store, StoreOptions, PartialStoreOptions, TypeOptions } from './store.js'
+import { ServiceDefinition, ServiceInformations, ServiceOptions, Service, ConsentResponse } from './service.js'
+import Dialog, { Props as DialogProps } from './dialog.js'
+import { Launcher, Props as LaucherProps } from './launcher.js'
+import Customize, { Props as CustomizeProps } from './customize.js'
+import CustomizeType, { Props as CustomizeTypeProps } from './customize-type.js'
+import CustomizeService, { Props as CustomizeServiceProps } from './customize-service.js'
+import { CookiesManager, CookiesManagerWrapper, AccessDeniedError, CookieError, DisabledError } from './cookies-manager.js'
 
 export {
     AccessDeniedError,

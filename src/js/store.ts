@@ -1,7 +1,7 @@
 import { makeObservable, action, observable, computed } from 'mobx'
 import Cookies, { CookieSetOptions } from 'universal-cookie'
 import merge from 'lodash.merge'
-import { ServiceInformations, ServiceOptions, Service, ConsentResponse } from './service'
+import { ServiceInformations, ServiceOptions, Service, ConsentResponse } from './service.js'
 import { Denormalizable, Normalizable } from '@code-202/serializer'
 
 export interface PartialStoreOptions {

@@ -1,5 +1,5 @@
 import { makeObservable, observable, action } from 'mobx'
-import { CookiesManager, CookiesManagerWrapper } from './cookies-manager'
+import { CookiesManager, CookiesManagerWrapper } from './cookies-manager.js'
 
 export interface ServiceDefinition {
     id: string

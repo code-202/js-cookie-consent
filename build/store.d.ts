@@ -1,5 +1,5 @@
 import Cookies from 'universal-cookie';
-import { ServiceInformations, ServiceOptions, Service, ConsentResponse } from './service';
+import { ServiceInformations, ServiceOptions, Service, ConsentResponse } from './service.js';
 import { Denormalizable, Normalizable } from '@code-202/serializer';
 export interface PartialStoreOptions {
     customizable?: boolean;

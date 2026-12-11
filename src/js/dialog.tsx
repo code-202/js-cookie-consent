@@ -1,8 +1,8 @@
 import * as React from 'react'
 import { observer } from 'mobx-react'
-import { Store } from './store'
+import { Store } from './store.js'
 import { getKernel } from '@code-202/kernel'
-import Customize from './customize'
+import Customize from './customize.js'
 
 export interface Props {
     storeId?: string

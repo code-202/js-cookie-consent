@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { observer } from 'mobx-react'
-import { Store } from './store'
+import { Store } from './store.js'
 import { getKernel } from '@code-202/kernel'
 
 export interface Props {

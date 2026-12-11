@@ -1,6 +1,20 @@
 # react-mobx-cookie-consent
 Rich cookie consent with react / mobx and bootstrap design
 
+## Installation
+
+The package is distributed as ES modules only and declares `mobx` (`^7`) as a **peer dependency**. Your application must provide mobx itself, so that the library and your app share a single mobx instance:
+
+```
+yarn add @code-202/cookie-consent mobx@^7
+```
+
+```js
+import { Store, Dialog, Launcher } from '@code-202/cookie-consent'
+```
+
+CommonJS `require()` is not supported (see [CHANGELOG.md](CHANGELOG.md) for the migration from 6.x).
+
 ## Store injection
 Launcher and Dialog components use the @code-202/kernel to get the store service with code 'cookie-consent'
 Add it in your container like this

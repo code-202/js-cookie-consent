@@ -1,17 +1,14 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.Service = void 0;
-const mobx_1 = require("mobx");
-const cookies_manager_1 = require("./cookies-manager");
-class Service {
+import { makeObservable, observable, action } from 'mobx';
+import { CookiesManagerWrapper } from './cookies-manager.js';
+export class Service {
     consent = 'unknown';
     _options;
     _cookies;
     constructor(options, cookies) {
-        (0, mobx_1.makeObservable)(this, {
-            consent: mobx_1.observable,
-            accept: mobx_1.action,
-            decline: mobx_1.action,
+        makeObservable(this, {
+            consent: observable,
+            accept: action,
+            decline: action,
         });
         this._options = options;
         this._cookies = cookies;
@@ -46,7 +43,7 @@ class Service {
         }
         this.consent = 'yes';
         if (this._options.onAccept) {
-            this._options.onAccept(new cookies_manager_1.CookiesManagerWrapper(this._cookies, this.definition.cookies, () => this.consent === 'yes'));
+            this._options.onAccept(new CookiesManagerWrapper(this._cookies, this.definition.cookies, () => this.consent === 'yes'));
         }
     }
     decline() {
@@ -62,5 +59,4 @@ class Service {
         }
     }
 }
-exports.Service = Service;
 //# sourceMappingURL=service.js.map

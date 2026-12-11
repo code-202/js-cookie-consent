@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { observer } from 'mobx-react'
-import { Store } from './store'
-import { ServiceInformations } from './service'
+import { Store } from './store.js'
+import { ServiceInformations } from './service.js'
 
 export interface Props {
     store: Store

@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Store, TypeOptions } from './store';
+import { Store, TypeOptions } from './store.js';
 export interface Props {
     store: Store;
     type: TypeOptions;

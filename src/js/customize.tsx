@@ -1,8 +1,8 @@
 import * as React from 'react'
 import { observer } from 'mobx-react'
-import { Store, TypeOptions } from './store'
+import { Store, TypeOptions } from './store.js'
 import { getKernel } from '@code-202/kernel'
-import CustomizeType from './customize-type'
+import CustomizeType from './customize-type.js'
 
 export interface Props {
 }

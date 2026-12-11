@@ -1,7 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.DisabledError = exports.AccessDeniedError = exports.CookieError = exports.CookiesManagerWrapper = void 0;
-class CookiesManagerWrapper {
+export class CookiesManagerWrapper {
     cookiesManager;
     cookies;
     enabler;
@@ -35,14 +32,10 @@ class CookiesManagerWrapper {
         this.cookiesManager.remove(name, options);
     }
 }
-exports.CookiesManagerWrapper = CookiesManagerWrapper;
-class CookieError extends Error {
+export class CookieError extends Error {
 }
-exports.CookieError = CookieError;
-class AccessDeniedError extends CookieError {
+export class AccessDeniedError extends CookieError {
 }
-exports.AccessDeniedError = AccessDeniedError;
-class DisabledError extends CookieError {
+export class DisabledError extends CookieError {
 }
-exports.DisabledError = DisabledError;
 //# sourceMappingURL=cookies-manager.js.map

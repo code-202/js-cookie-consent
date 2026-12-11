@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Store } from './store';
+import { Store } from './store.js';
 export interface Props {
 }
 export interface State {

@@ -1,14 +1,8 @@
-"use strict";
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.Store = void 0;
-const mobx_1 = require("mobx");
-const universal_cookie_1 = __importDefault(require("universal-cookie"));
-const lodash_merge_1 = __importDefault(require("lodash.merge"));
-const service_1 = require("./service");
-class Store {
+import { makeObservable, action, observable, computed } from 'mobx';
+import Cookies from 'universal-cookie';
+import merge from 'lodash.merge';
+import { Service } from './service.js';
+export class Store {
     services = [];
     noCookie = undefined;
     globalConsent = 'unknown';
@@ -19,30 +13,30 @@ class Store {
     _options;
     _cookies;
     constructor(options, cookies) {
-        (0, mobx_1.makeObservable)(this, {
-            services: mobx_1.observable,
-            noCookie: mobx_1.observable,
-            globalConsent: mobx_1.observable,
-            dialogIsOpened: mobx_1.observable,
-            newServiceSinceLastConsent: mobx_1.observable,
-            customizing: mobx_1.observable,
-            typesExpanded: mobx_1.observable,
-            consents: mobx_1.computed,
-            isDeclineAll: mobx_1.computed,
-            isAcceptAll: mobx_1.computed,
-            nbNeedConcentServices: mobx_1.computed,
-            types: mobx_1.computed,
-            initialize: mobx_1.action,
-            toggleDialog: mobx_1.action,
-            toggleCustomize: mobx_1.action,
-            addService: mobx_1.action,
-            accept: mobx_1.action,
-            decline: mobx_1.action,
-            acceptAll: mobx_1.action,
-            declineAll: mobx_1.action,
-            toggleType: mobx_1.action,
+        makeObservable(this, {
+            services: observable,
+            noCookie: observable,
+            globalConsent: observable,
+            dialogIsOpened: observable,
+            newServiceSinceLastConsent: observable,
+            customizing: observable,
+            typesExpanded: observable,
+            consents: computed,
+            isDeclineAll: computed,
+            isAcceptAll: computed,
+            nbNeedConcentServices: computed,
+            types: computed,
+            initialize: action,
+            toggleDialog: action,
+            toggleCustomize: action,
+            addService: action,
+            accept: action,
+            decline: action,
+            acceptAll: action,
+            declineAll: action,
+            toggleType: action,
         });
-        this._options = (0, lodash_merge_1.default)({
+        this._options = merge({
             customizable: false,
             cookie: {
                 name: '_cc',
@@ -51,7 +45,7 @@ class Store {
                 secure: true
             },
         }, options);
-        this._cookies = new universal_cookie_1.default(cookies);
+        this._cookies = new Cookies(cookies);
     }
     initialize() {
         this.loadTokenFromCookie();
@@ -129,7 +123,7 @@ class Store {
         if (already) {
             return false;
         }
-        const service = new service_1.Service(options, this._cookies);
+        const service = new Service(options, this._cookies);
         if (this.globalConsent == 'yes' || !service.needConsent) {
             service.accept();
         }
@@ -249,7 +243,7 @@ class Store {
             secure: this._options.cookie.secure,
         };
         this._cookies.set(this._options.cookie.name, this.consents.join('|') + '!' + this.unconsents.join('|'), options);
-        (0, mobx_1.action)(() => {
+        action(() => {
             this.noCookie = false;
             this.newServiceSinceLastConsent = this.nbNeedConcentServices > 0;
         })();
@@ -262,11 +256,10 @@ class Store {
         return data;
     }
     denormalize(data) {
-        (0, mobx_1.action)(() => {
+        action(() => {
             this.noCookie = data.noCookie;
             this.dialogIsOpened = data.dialogIsOpened;
         })();
     }
 }
-exports.Store = Store;
 //# sourceMappingURL=store.js.map
